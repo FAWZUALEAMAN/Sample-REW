@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Aetheria | Luxury Real Estate{% endblock %}</title>
+  <meta name="description" content="Experience high-end luxury real estate with Aetheria. Premium listings, state-of-the-art architectures, and curated living environments.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  {% block styles %}{% endblock %}
+</head>
+<body>
+  <!-- Gradient Background Decoration -->
+  <div class="bg-gradient-orb orb-1"></div>
+  <div class="bg-gradient-orb orb-2"></div>
+  <div class="bg-gradient-orb orb-3"></div>
+
+  <!-- Header Navigation -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="/" class="logo">
+        <span class="logo-accent">A</span>etheria
+      </a>
+      <nav class="nav">
+        <a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">Home</a>
+        <a href="/listings" class="nav-link {% if request.path == '/listings' %}active{% endif %}">Properties</a>
+        <a href="/about" class="nav-link {% if request.path == '/about' %}active{% endif %}">About</a>
+        <a href="/contact" class="nav-link {% if request.path == '/contact' %}active{% endif %}">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="/listings" class="btn btn-primary btn-sm">Explore Homes</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Block -->
+  <main class="main-content">
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <a href="/" class="logo"><span class="logo-accent">A</span>etheria</a>
+        <p class="footer-desc">Curating world-class spaces for visionary living. Experience architectural masterpieces and luxury estates designed to inspire.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <a href="/">Home</a>
+        <a href="/listings">Properties</a>
+        <a href="/about">About Us</a>
+        <a href="/contact">Contact</a>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>Inquiries: contact@aetheria.luxury</p>
+        <p>Phone: +1 (800) 555-0199</p>
+        <p>HQ: Beverly Hills, California</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Aetheria Luxury Real Estate. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

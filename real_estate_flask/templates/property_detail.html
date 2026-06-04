@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block title %}Aetheria | {{ property.title }}{% endblock %}
+
+{% block content %}
+<section class="property-detail-header">
+  <div class="container">
+    <div class="property-detail-hero glassmorphic">
+      <img src="{{ property.image }}" alt="{{ property.title }}" class="detail-hero-img">
+      <div class="detail-hero-overlay">
+        <span class="badge">{{ property.type }}</span>
+        <h1>{{ property.title }}</h1>
+        <p class="detail-location">📍 {{ property.location }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container property-detail-body">
+  <!-- Left Column: Details -->
+  <div class="detail-main">
+    <div class="detail-card glassmorphic">
+      <h2>About This Estate</h2>
+      <p class="detail-description">{{ property.description }}</p>
+      
+      <h3>Key Features</h3>
+      <div class="detail-grid-specs">
+        <div class="spec-box">
+          <span class="spec-label">Price</span>
+          <span class="spec-val">{{ property.price }}</span>
+        </div>
+        <div class="spec-box">
+          <span class="spec-label">Bedrooms</span>
+          <span class="spec-val">{{ property.bedrooms }}</span>
+        </div>
+        <div class="spec-box">
+          <span class="spec-label">Bathrooms</span>
+          <span class="spec-val">{{ property.bathrooms }}</span>
+        </div>
+        <div class="spec-box">
+          <span class="spec-label">Area Size</span>
+          <span class="spec-val">{{ property.area }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map Container -->
+    <div class="detail-card glassmorphic map-card">
+      <h2>Location Map</h2>
+      <p>Latitude: {{ property.lat }}, Longitude: {{ property.lng }}</p>
+      <div id="map" class="map-placeholder">
+        <!-- Interactive Leaflet JS Map will load here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Column: Agent Inquiry / CTA -->
+  <aside class="detail-sidebar">
+    <div class="inquiry-card glassmorphic">
+      <h3>Inquire About This Property</h3>
+      <form action="/contact" method="POST" class="inquiry-form">
+        <input type="hidden" name="property_interest" value="{{ property.title }}">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" name="name" id="name" required placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" name="email" id="email" required placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea name="message" id="message" rows="4" required>I am interested in Aetheria's "{{ property.title }}" listing. Please provide more information.</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Schedule a Viewing</button>
+      </form>
+    </div>
+  </aside>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<!-- Leaflet CSS and JS for modern free maps (No API key needed, vercel-ready) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var lat = {{ property.lat }};
+    var lng = {{ property.lng }};
+    var title = "{{ property.title }}";
+    
+    var map = L.map('map', {
+      center: [lat, lng],
+      zoom: 14,
+      scrollWheelZoom: false
+    });
+
+    // Dark-themed tiles for premium design matches
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+      subdomains: 'abcd',
+      maxZoom: 20
+    }).addTo(map);
+
+    // Custom Marker
+    L.marker([lat, lng]).addTo(map)
+      .bindPopup('<b>' + title + '</b><br>Luxury Living Space.')
+      .openPopup();
+  });
+</script>
+{% endblock %}

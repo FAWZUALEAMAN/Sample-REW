@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Aetheria | Premium Listings{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <span class="badge">Collection</span>
+    <h1 class="page-title">Explore Luxury Properties</h1>
+  </div>
+</section>
+
+<!-- Filter & Listings Container -->
+<section class="container listings-page-container">
+  <!-- Search/Filter Sidebar -->
+  <aside class="filters-sidebar glassmorphic">
+    <h3>Filter Estates</h3>
+    <form action="/listings" method="GET" class="filter-form">
+      <div class="form-group">
+        <label for="q">Search Keyword</label>
+        <input type="text" name="q" id="q" placeholder="Keywords..." value="{{ query }}">
+      </div>
+
+      <div class="form-group">
+        <label for="type">Property Type</label>
+        <select name="type" id="type">
+          <option value="">All Types</option>
+          {% for t in types %}
+          <option value="{{ t }}" {% if selected_type == t|lower %}selected{% endif %}>{{ t }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="price_max">Max Price ($)</label>
+        <input type="number" name="price_max" id="price_max" placeholder="e.g. 5000000" value="{{ price_max }}">
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">Apply Filters</button>
+      <a href="/listings" class="btn btn-outline btn-full text-center" style="margin-top: 10px; display: block;">Reset</a>
+    </form>
+  </aside>
+
+  <!-- Properties Grid -->
+  <div class="listings-main">
+    {% if properties %}
+    <div class="properties-grid">
+      {% for prop in properties %}
+      <div class="property-card glassmorphic">
+        <div class="card-image-wrapper">
+          <img src="{{ prop.image }}" alt="{{ prop.title }}" class="card-image" loading="lazy">
+          <div class="card-tag">{{ prop.type }}</div>
+        </div>
+        <div class="card-body">
+          <div class="card-header">
+            <h3 class="card-title"><a href="/property/{{ prop.id }}">{{ prop.title }}</a></h3>
+            <span class="card-price">{{ prop.price }}</span>
+          </div>
+          <p class="card-location"><span class="loc-icon">📍</span> {{ prop.location }}</p>
+          <div class="card-specs">
+            <span><strong>{{ prop.bedrooms }}</strong> Beds</span>
+            <span><strong>{{ prop.bathrooms }}</strong> Baths</span>
+            <span><strong>{{ prop.area }}</strong></span>
+          </div>
+          <div class="card-footer">
+            <a href="/property/{{ prop.id }}" class="btn btn-outline btn-full">View Details</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="no-results glassmorphic">
+      <h3>No Properties Found</h3>
+      <p>Try adjusting your search criteria or keyword filters.</p>
+      <a href="/listings" class="btn btn-primary">View All Properties</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

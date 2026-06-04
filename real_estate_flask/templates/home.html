@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block title %}Aetheria | Ultra Luxury Estates{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="container hero-container">
+    <div class="hero-content">
+      <span class="badge">Epitome of Living</span>
+      <h1 class="hero-title">Architectural Masterpieces <br><span class="gradient-text">Designed to Inspire</span></h1>
+      <p class="hero-subtitle">Discover a curated collection of ultra-luxury properties in California's most prestigious enclaves.</p>
+      
+      <!-- Search Widget -->
+      <form action="/listings" method="GET" class="search-widget glassmorphic">
+        <div class="search-field">
+          <label for="q">Location / Property Name</label>
+          <input type="text" name="q" id="q" placeholder="e.g. Beverly Hills, Penthouse..." autocomplete="off">
+        </div>
+        <div class="search-field">
+          <label for="type">Property Type</label>
+          <select name="type" id="type">
+            <option value="">All Types</option>
+            <option value="Villa">Villa</option>
+            <option value="Beachfront">Beachfront</option>
+            <option value="Penthouse">Penthouse</option>
+            <option value="House">House</option>
+            <option value="Cabin">Cabin</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-search">
+          <span>Search</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Listings Section -->
+<section class="listings-section container">
+  <div class="section-header">
+    <div>
+      <span class="badge">Featured Estates</span>
+      <h2 class="section-title">Our Signature Properties</h2>
+    </div>
+    <a href="/listings" class="view-all-link">View All Listings &rarr;</a>
+  </div>
+
+  <div class="properties-grid">
+    {% for prop in featured %}
+    <div class="property-card glassmorphic">
+      <div class="card-image-wrapper">
+        <img src="{{ prop.image }}" alt="{{ prop.title }}" class="card-image" loading="lazy">
+        <div class="card-tag">{{ prop.type }}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-header">
+          <h3 class="card-title"><a href="/property/{{ prop.id }}">{{ prop.title }}</a></h3>
+          <span class="card-price">{{ prop.price }}</span>
+        </div>
+        <p class="card-location"><span class="loc-icon">📍</span> {{ prop.location }}</p>
+        <div class="card-specs">
+          <span><strong>{{ prop.bedrooms }}</strong> Beds</span>
+          <span><strong>{{ prop.bathrooms }}</strong> Baths</span>
+          <span><strong>{{ prop.area }}</strong></span>
+        </div>
+        <div class="card-footer">
+          <a href="/property/{{ prop.id }}" class="btn btn-outline btn-full">View Details</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Features Info Grid -->
+<section class="features-section">
+  <div class="container features-container glassmorphic">
+    <div class="feature-item">
+      <div class="feature-icon">✨</div>
+      <h3>Curated Selection</h3>
+      <p>Only the absolute finest properties make it to our luxury database.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🛡️</div>
+      <h3>Unrivaled Discretion</h3>
+      <p>Providing white-glove security, concierge service, and absolute privacy.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🌐</div>
+      <h3>Global Reach</h3>
+      <p>Connecting elite buyer portfolios with world-class residential properties.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
